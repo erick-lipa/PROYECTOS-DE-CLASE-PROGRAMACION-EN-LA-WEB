@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-4">
+    <h2>Comprar {{ producto.nombre }}</h2>
+    <form method="post">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button type="submit" class="btn btn-success w-100">Comprar</button>
+      <a href="{% url 'producto_detail' producto.pk %}" class="btn btn-secondary w-100 mt-2">Volver</a>
+    </form>
+  </div>
+</div>
+{% endblock %}

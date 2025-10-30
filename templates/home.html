@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Productos</h1>
+<div class="row">
+  {% for producto in productos %}
+  <div class="col-md-3 mb-3">
+    <div class="card">
+      {% if producto.imagen %}
+      <img src="{{ producto.imagen.url }}" class="card-img-top img-fluid" 
+      style="height:200px; object-fit:cover;" alt="{{ producto.nombre }}">
+      {% endif %}
+      <div class="card-body">
+        <h5 class="card-title">{{ producto.nombre }}</h5>
+        <p class="card-text">${{ producto.precio }}</p>
+        <a href="{% url 'producto_detail' producto.pk %}" class="btn btn-primary btn-sm w-100">Ver</a>
+      </div>
+    </div>
+  </div>
+  {% empty %}
+    <p>No hay productos.</p>
+  {% endfor %}
+</div>
+
+{% if is_paginated %}
+  <nav>
+    <ul class="pagination">
+      {% if page_obj.has_previous %}
+        <li class="page-item"><a class="page-link" href="?page={{ page_obj.previous_page_number }}">Anterior</a></li>
+      {% endif %}
+      <li class="page-item active"><span class="page-link">{{ page_obj.number }}</span></li>
+      {% if page_obj.has_next %}
+        <li class="page-item"><a class="page-link" href="?page={{ page_obj.next_page_number }}">Siguiente</a></li>
+      {% endif %}
+    </ul>
+  </nav>
+{% endif %}
+{% endblock %}
